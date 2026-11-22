@@ -172,6 +172,11 @@ Also the TinyTapeout template provides some GitHub Actions that compile the gds 
 
 ![ASILUC 3D Image](/projects/ASILUCPreview3D.webp)
 
+TinyTapeout also provides a tool called *GTK Wave*, that allows you to see the Waveform of the signals in and out your ASIC.
+Here the GTK Wave of a SUM operation performed by ASILUC:
+
+![ASILUC GTK Wave of a SUM](/docs/ASILUCGTKWaveSum.png)
+
 Here is the video of a simple `SUM` operation performed by ASILUC on the TinyTapeout Explorer:
 
 <video controls>
@@ -180,6 +185,41 @@ Here is the video of a simple `SUM` operation performed by ASILUC on the TinyTap
 </video>
 
 You can try ASILUC here: [ASILUC TinyTapeout Explorer](https://gds-explorer.tinytapeout.com/viewer?file=https://gianluca-rainis.github.io/ASILUC/tinytapeout.oas&pdk=gf180mcuD)
+
+### Test on Icepi Zero
+After simulating ASILUC, I wanted to see it working on real hardware.
+For this purpose, I used an **Icepi Zero v1.3**, a really cool FPGA development board.
+
+I created an additional Verilog code for this purpose, adapting the design to the FPGA board without changing ASILUC's original code.
+The new script instantiate the ASILUC's module and performs all the four operations automatically.
+By this way, I kept the test simple.
+
+The wrapper implements a state machine that:
+- Resets ASILUC and sends the command for the operation to execute.
+- Waits for ASILUC to request the first and second operands, then provides them.
+- Monitors ASILUC's status signals to detect when the calculation is complete.
+- Reads the two result bytes from the output.
+
+To display the results, I used the board's LEDs.
+Since the result is 16 bits wide but the board only provides a small number of LEDs, I split it into four 4-bit digits and displayed them one at a time.
+
+Each digit stays visible for approximately 0.5 seconds, making the result easy to read.
+The test automatically moves to the next operation after displaying all four digits.
+
+The expected results for the four operations are:
+
+|Operation|Calculation|Result|Leds Output|
+|---|---|---|---|
+|SUM|100 + 50|`00000000 10010110`|`0110 → 1001 → 0000 → 0000`|
+|SUB|100 - 50|`00000000 00110010`|`0010 → 0011 → 0000 → 0000`|
+|MUL|100 × 50|`00010011 10001000`|`1000 → 1000 → 0011 → 0001`|
+|DIV|100 ÷ 50|`00000000 00000010`|`0010 → 0000 → 0000 → 0000`|
+
+**All four operations worked correctly on the FPGA**, confirming that ASILUC's logic and communication protocol works as expected.
+
+![The result of an operation shown on the Icepi Zero's leds](/docs/IcepiZeroASILUCExecution.png)
+
+This was a particularly satisfying step because I could finally see my design executing on actual hardware, rather than just looking at waveforms in a simulator.
 
 ## Challenges
 As I discovered, designing an ALU from scratch isn't as easy as it might seem.

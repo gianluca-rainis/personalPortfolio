@@ -1,0 +1,290 @@
+.contacts {
+    width: min(100%, 100rem);
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+.header {
+    min-height: 220px;
+    box-sizing: border-box;
+    padding: 120px 7vw 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 24px;
+    border-bottom: 1px solid var(--surface-border);
+    background:
+        linear-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+        radial-gradient(ellipse at 75% 42%, rgba(32, 255, 68, 0.11), transparent 38%);
+    background-size: 64px 64px, 64px 64px, auto;
+    animation: reveal 600ms ease-out both;
+}
+
+.pageEyebrow, .sectionEyebrow, .headerIndex {
+    color: var(--theme-accent);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.pageEyebrow {
+    margin-bottom: 12px;
+}
+
+.headerTitle h1 {
+    font-size: clamp(2.3rem, 5vw, 3.5rem);
+    line-height: 1;
+    font-weight: 400;
+}
+
+.headerIndex {
+    padding-bottom: 5px;
+    color: var(--text-muted);
+}
+
+.content {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 56px;
+    padding: 56px 7vw 76px;
+}
+
+.content::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    pointer-events: none;
+    background-color: #305d30;
+    -webkit-mask-image: url('/backgroundPattern.svg');
+    mask-image: url('/backgroundPattern.svg');
+    -webkit-mask-size: 95px 95px;
+    mask-size: 95px 95px;
+    -webkit-mask-repeat: repeat;
+    mask-repeat: repeat;
+    opacity: 0.07;
+}
+
+.info, .formPanel {
+    min-width: 0;
+    animation: reveal 600ms ease-out both;
+}
+
+.formPanel {
+    box-sizing: border-box;
+    padding: 28px;
+    border: 1px solid var(--surface-border);
+    background: var(--surface-bg);
+    animation-delay: 100ms;
+}
+
+.sectionEyebrow {
+    margin-bottom: 10px;
+}
+
+.info h2, .formPanel h2 {
+    font-size: 1.65rem;
+    font-weight: 400;
+}
+
+.intro {
+    margin: 14px 0 28px;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    line-height: 1.7;
+}
+
+.contactList {
+    list-style: none;
+    border-top: 1px solid var(--surface-border);
+}
+
+.contactRow {
+    display: grid;
+    grid-template-columns: 6rem 1fr 1.5rem;
+    align-items: center;
+    gap: 20px;
+    padding: 18px 8px;
+    border-bottom: 1px solid var(--surface-border);
+    color: var(--text-primary);
+    transition: background 180ms ease, padding-left 180ms ease, color 180ms ease;
+}
+
+.contactRow:hover, .contactRow:focus-visible {
+    padding-left: 18px;
+    background: linear-gradient(90deg, var(--theme-accent-soft), transparent);
+    color: var(--theme-accent);
+}
+
+.contactLabel {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+}
+
+.contactValue {
+    overflow-wrap: anywhere;
+    font-size: 0.95rem;
+}
+
+.arrowIcon {
+    display: inline-block;
+    align-self: center;
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    color: currentColor;
+}
+
+.copyButton, .submitButton {
+    width: fit-content;
+    padding: 11px 18px;
+    border: 1px solid var(--theme-accent-soft-strong);
+    background: rgba(var(--theme-accent-rgb), 0.08);
+    color: var(--theme-accent);
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.85rem;
+    transition: border-color 180ms ease, background 180ms ease;
+}
+
+.copyButton {
+    margin-top: 24px;
+}
+
+.copyButton:hover, .copyButton:focus-visible, .submitButton:hover, .submitButton:focus-visible {
+    border-color: var(--theme-accent);
+    background: rgba(var(--theme-accent-rgb), 0.14);
+}
+
+.submitButton:disabled {
+    cursor: wait;
+    opacity: 0.65;
+}
+
+.contactForm {
+    display: grid;
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.contactForm label {
+    display: grid;
+    gap: 6px;
+    color: var(--text-primary);
+    font-size: 0.85rem;
+}
+
+.contactForm label span {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+}
+
+.contactForm input, .contactForm textarea {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--surface-border-strong);
+    border-radius: 2px;
+    background: rgba(0, 0, 0, 0.16);
+    color: var(--text-primary);
+    font: inherit;
+    font-size: 0.9rem;
+}
+
+.contactForm textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+.contactForm input:focus-visible, .contactForm textarea:focus-visible {
+    border-color: var(--theme-accent);
+    outline: 1px solid var(--theme-accent);
+}
+
+.formStatus {
+    color: var(--theme-accent);
+    font-size: 0.85rem;
+}
+
+.formStatusError {
+    color: #ffb020;
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media screen and (max-width: 900px) {
+    .content {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 44px;
+    }
+}
+
+@media screen and (max-width: 800px) {
+    .header {
+        padding: 110px 6vw 24px;
+    }
+
+    .content {
+        padding: 44px 6vw 60px;
+    }
+}
+
+@media screen and (max-width: 540px) {
+    .header {
+        min-height: 190px;
+        padding: 100px 22px 22px;
+    }
+
+    .content {
+        padding: 36px 22px 48px;
+    }
+
+    .formPanel {
+        padding: 20px 16px;
+    }
+
+    .info h2, .formPanel h2 {
+        font-size: 1.35rem;
+    }
+
+    .contactRow {
+        grid-template-columns: 1fr 1.5rem;
+        gap: 4px 12px;
+    }
+
+    .contactLabel {
+        grid-column: 1;
+    }
+
+    .contactValue {
+        grid-column: 1;
+    }
+
+    .contactRow .arrowIcon {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+    }
+}
+
+@media screen and (prefers-reduced-motion: reduce) {
+    .header, .info, .formPanel {
+        animation: none;
+    }
+
+    .contactRow, .copyButton, .submitButton {
+        transition: none;
+    }
+}

@@ -178,9 +178,9 @@ export default function HomePage({ pageTitle }) {
                     <p className={styles.sectionEyebrow}>Got an idea?</p>
                     <h2 id='cta-title'>Let&apos;s build something.</h2>
                     <div className={styles.ctaLinks}>
-                        <a href='mailto:gianlucarainis@gianlucarainis.com' className={styles.ctaButton}>
+                        <Link href='/contacts' className={styles.ctaButton}>
                             Write me <MoveUpRight className={styles.arrowIcon} />
-                        </a>
+                        </Link>
                         <a href='https://github.com/gianluca-rainis' target='_blank' rel='noopener noreferrer' className={styles.ctaButton}>
                             GitHub <MoveUpRight className={styles.arrowIcon} />
                         </a>

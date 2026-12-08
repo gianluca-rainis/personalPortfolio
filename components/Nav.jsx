@@ -92,6 +92,9 @@ export default function Nav() {
                     <Link href='/docs' aria-label='Docs'>
                         Docs
                     </Link>
+                    <Link href='/contacts' aria-label='Contacts'>
+                        Contacts
+                    </Link>
                     <a href='https://github.com/gianluca-rainis' target='_blank' rel='noopener noreferrer' className={styles.externalLink}>
                         GitHub <MoveUpRight className={styles.arrowIcon} />
                     </a>
@@ -122,6 +125,9 @@ export default function Nav() {
                 </Link>
                 <Link href='/docs' aria-label='Docs'>
                     Docs
+                </Link>
+                <Link href='/contacts' aria-label='Contacts'>
+                    Contacts
                 </Link>
                 <a href='https://github.com/gianluca-rainis' target='_blank' rel='noopener noreferrer' className={styles.externalLink}>
                     GitHub <MoveUpRight className={styles.arrowIcon} />

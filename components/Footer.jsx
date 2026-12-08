@@ -62,6 +62,9 @@ export default function Footer() {
                 </div>
 
                 <div className={styles.links}>
+                    <Link href='/contacts' aria-label='Contacts'>
+                        Contacts
+                    </Link>
                     <a href='https://github.com/gianluca-rainis' target='_blank' rel='noopener noreferrer' className={styles.externalLink}>
                         <img src='/GitHubLogo.svg' alt='GitHub Logo' />
                     </a>

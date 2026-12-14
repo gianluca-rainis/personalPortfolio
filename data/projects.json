@@ -79,7 +79,7 @@
         "image": "/projects/personalPortfolioPreview.webp",
         "imageAlt": "Image of my personal portfolio's home page",
         "tags": ["personal portfolio", "website", "nextjs", "react", "high-tech"],
-        "status": "In Development",
+        "status": "Finished",
         "href": "/projects/personalPortfolio",
         "featured": true
     },

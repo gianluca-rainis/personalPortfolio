@@ -70,7 +70,7 @@ export default function ProjectPage({ pageTitle }) {
                             <h1>Personal Portfolio</h1>
                             <ul>
                                 <li className={styles.projectCategory}>Website</li>
-                                <li className={styles.projectStatus}>In Development</li>
+                                <li className={styles.projectStatus}>Finished</li>
                             </ul>
                         </div>
                         <p className={styles.projectDescription}>My personal portfolio, with a high-tech inspired interface.</p>
@@ -234,7 +234,7 @@ export default function ProjectPage({ pageTitle }) {
         "image": "/projects/personalPortfolioPreview.webp",
         "imageAlt": "Image of my personal portfolio's home page",
         "tags": ["personal portfolio", "website", "nextjs", "react", "high-tech"],
-        "status": "In Development",
+        "status": "Finished",
         "href": "/projects/personalPortfolio",
         "featured": true
     },
